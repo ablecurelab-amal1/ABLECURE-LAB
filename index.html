@@ -3,100 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Exclusive Gift Voucher</title>
+    <title>Able Cure Medical Center - Surprise Gift</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        * {
+            box-sizing: border-box;
             margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
-        . voucher-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .card {
+            background: #ffffff;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+            padding: 32px 24px;
             text-align: center;
-            max-width: 400px;
-            width: 90%;
+            border-top: 6px solid #0284c7;
         }
-        h1 {
-            color: #4a5568;
-            margin-bottom: 0.5rem;
+        .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0284c7;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
         }
-        p {
-            color: #718096;
-            margin-bottom: 1.5rem;
+        .subtitle {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 24px;
         }
-        .offer-display {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #2b6cb0;
-            background: #ebf8ff;
-            padding: 1.5rem;
-            border-radius: 10px;
-            border: 2px dashed #bee3f8;
-            margin-bottom: 1rem;
+        .congrats {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+        .voucher-box {
+            background: #f0f9ff;
+            border: 2px dashed #0284c7;
+            border-radius: 14px;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+        }
+        .offer-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0369a1;
+            line-height: 1.35;
+            margin-bottom: 14px;
         }
         .code-label {
-            font-size: 0.9rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #a0aec0;
+            color: #64748b;
+            margin-bottom: 4px;
         }
         .promo-code {
-            font-family: monospace;
-            font-size: 1.8rem;
-            color: #20262e;
-            margin-top: 0.5rem;
-            font-weight: bold;
+            display: inline-block;
+            background: #0284c7;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 6px 16px;
+            border-radius: 8px;
+            letter-spacing: 1.5px;
+        }
+        .footer-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            line-height: 1.45;
+        }
+        .location-note {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
-<div class="voucher-card">
-    <h1>Congratulations!</h1>
-    <p>Here is your surprise gift voucher from Able Care Lab.</p>
-    <div class="offer-display" id="offerDisplay">Unlocking your offer...</div>
-    <div class="code-label">Your Promo Code</div>
-    <div class="promo-code" id="codeDisplay">XXXXXX</div>
+<div class="card">
+    <div class="brand">ABLE CURE MEDICAL CENTER</div>
+    <div class="subtitle">Changaramkulam</div>
+
+    <div class="congrats">Congratulations!</div>
+    <div class="desc">Here is your surprise gift voucher from Able Cure Medical Center:</div>
+
+    <div class="voucher-box">
+        <div class="offer-text" id="offerDisplay">Loading your gift...</div>
+        <div class="code-label">Your Promo Code</div>
+        <div class="promo-code" id="codeDisplay">---</div>
+    </div>
+
+    <div class="footer-note">
+        Take a screenshot of this voucher and show it at the Able Cure Medical Center reception to redeem your offer.
+    </div>
+    <div class="location-note">
+        Contact: +91 9633036692
+    </div>
 </div>
 
 <script>
-    const offers = [
-        { offer: "10% Off Routine Blood NEXT Test", code: "ABLE10" },
-        { offer: "20% Off NEXT BLOOD Checkup", code: "FULL20" },
-        { offer: "Free doctor Consultation ,10% OFF on lipid Screening", code: "FREEDIT" },
-        { offer: "15% Off Lipid Profile", code: "LIPID15" },
-        { offer: "Free doctor Consultation and 10% off on text test", code: "FREEDR10" },
-        { offer: "Flat 25% OFF on testing", code: "SAVE25" },
-        { offer: "RBS FREE test", code: "DIABETES25" },
-        { offer: "Free Free doctor Consultation", code: "FREEDR" },
-        { offer: "30% Off Liver Function Test", code: "LIVER30" },
-        { offer: "10% off on lipid test ", code: "LIP10" },
-        { offer: "20% Off Kidney Function Test", code: "KIDNEY20" },
-        { offer: "15% Off rft Panel", code: "KD25RFT" },
-        { offer: "15% Off rft Panel", code: "RFT15" },
-        { offer: "20% Off next Test", code: "20TEST" },
-        { offer: "25% Off next Test", code: "25TEST" },
-        { offer: "Free rbs Test Voucher", code: "RBSFFREE" },
-       
+    const vouchers = [
+        { offer: "Free doctor consultation", code: "ACMC-DOCFREE" },
+        { offer: "Free doctor consultation + sugar test", code: "ACMC-DOCSUGAR" },
+        { offer: "Free dental check up", code: "ACMC-DENTAL" },
+        { offer: "Free doctor consultation + 10% off on HBA1C test", code: "ACMC-DOCHBA10" },
+        { offer: "Free sugar test", code: "ACMC-SUGARFREE" },
+        { offer: "10% off on lipid profile test", code: "ACMC-LIPID10" },
+        { offer: "5% off on lipid profile test", code: "ACMC-LIPID5" },
+        { offer: "Free doctor consultation + 10% off on lipid profile test", code: "ACMC-DOCLIP10" },
+        { offer: "Free doctor consultation + 5% off on HBA1C test", code: "ACMC-DOCHBA5" },
+        { offer: "Free doctor consultation + 5% off on lipid profile test", code: "ACMC-DOCLIP5" },
+        { offer: "10% off on Dermadew facewash", code: "ACMC-DERMAFW10" },
+        { offer: "10% off on Dermadew soap", code: "ACMC-DERMASOAP10" },
+        { offer: "5% off on Next laboratory tests", code: "ACMC-LAB5" },
+        { offer: "10% off on Next laboratory tests", code: "ACMC-LAB10" },
+        { offer: "15% off on Next laboratory tests", code: "ACMC-LAB15" },
+        { offer: "5% off on Next Pharmacy purchase", code: "ACMC-PHARM5" },
+        { offer: "10% off on Next Pharmacy purchase", code: "ACMC-PHARM10" },
+        { offer: "5% off on Dermadew facewash", code: "ACMC-DERMAFW5" },
+        { offer: "5% off on Dermadew soap", code: "ACMC-DERMASOAP5" }
     ];
 
-    function revealOffer() {
-        const randomIndex = Math.floor(Math.random() * offers.length);
-        const selectedOffer = offers[randomIndex];
-        
-        document.getElementById('offerDisplay').innerText = selectedOffer.offer;
-        document.getElementById('codeDisplay').innerText = selectedOffer.code;
-    }
+    window.onload = function() {
+        let savedIndex = localStorage.getItem('able_cure_mc_voucher_idx');
 
-    window.onload = revealOffer;
+        if (savedIndex === null || Number(savedIndex) < 0 || Number(savedIndex) >= vouchers.length) {
+            savedIndex = Math.floor(Math.random() * vouchers.length);
+            localStorage.setItem('able_cure_mc_voucher_idx', savedIndex);
+        }
+
+        const selected = vouchers[Number(savedIndex)];
+        document.getElementById('offerDisplay').innerText = selected.offer;
+        document.getElementById('codeDisplay').innerText = selected.code;
+    };
 </script>
 
 </body>
