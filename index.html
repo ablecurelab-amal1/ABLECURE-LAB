@@ -164,32 +164,16 @@
                     </button>
                 </div>
 
-                <!-- 2. Structured 2-Column Validity & Redemption Metadata Strip -->
-                <div class="mt-3.5 grid grid-cols-2 divide-x divide-slate-200/80 bg-white rounded-2xl border border-slate-200/80 py-3 shadow-2xs">
-                    <!-- Left: Valid Until -->
-                    <div class="px-3.5 flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Valid Until</span>
-                            <strong id="expiryDateText" class="block text-xs sm:text-[13px] font-bold text-slate-800 truncate">--</strong>
-                        </div>
+                <!-- 2. Structured Redemption Metadata Strip -->
+                <div class="mt-3.5 bg-white rounded-2xl border border-slate-200/80 py-3 px-4 flex items-center justify-center gap-2.5 shadow-2xs">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
                     </div>
-
-                    <!-- Right: Redemption -->
-                    <div class="px-3.5 flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <div class="min-w-0">
-                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Redemption</span>
-                            <strong class="block text-xs sm:text-[13px] font-bold text-slate-800 truncate">In-Lab Visit Only</strong>
-                        </div>
+                    <div class="text-left">
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Redemption</span>
+                        <strong class="block text-xs sm:text-[13px] font-bold text-slate-800">In-Lab Visit Only</strong>
                     </div>
                 </div>
 
@@ -259,81 +243,52 @@
     </div>
 
     <script>
-        // Complete list of 16 Able Cure Lab offers
+        // Active Able Cure Lab offers
         const OFFERS = [
-            { offer: "10% Off Routine Blood NEXT Test", code: "ABLE10" },
-            { offer: "20% Off NEXT BLOOD Checkup", code: "FULL20" },
-            { offer: "Free doctor Consultation + 10% OFF on lipid Screening", code: "FREEDIT" },
-            { offer: "15% Off Lipid Profile", code: "LIPID15" },
-            { offer: "Free doctor Consultation + 10% off on test", code: "FREEDR10" },
-            { offer: "Flat 25% OFF on testing", code: "SAVE25" },
-            { offer: "RBS FREE test", code: "DIABETES25" },
-            { offer: "Free doctor Consultation", code: "FREEDR" },
-            { offer: "30% Off Liver Function Test", code: "LIVER30" },
-            { offer: "10% off on lipid test", code: "LIP10" },
-            { offer: "20% Off Kidney Function Test", code: "KIDNEY20" },
-            { offer: "15% Off RFT Panel", code: "KD25RFT" },
-            { offer: "15% Off RFT Panel", code: "RFT15" },
-            { offer: "20% Off next Test", code: "20TEST" },
-            { offer: "25% Off next Test", code: "25TEST" },
-            { offer: "Free RBS Test Voucher", code: "RBSFFREE" }
+            { offer: "Free doctor consultation", code: "FREEDR" },
+            { offer: "Free RBS sugar test", code: "FREERBS" },
+            { offer: "5% off on Lipid profile test", code: "LIPID5" },
+            { offer: "10% off on Lipid profile test", code: "LIPID10" },
+            { offer: "10% off on CBC test", code: "CBC10" },
+            { offer: "Free doctor consultation", code: "DRFREE" },
+            { offer: "10% off on urine analysis", code: "URINE10" },
+            { offer: "5% off on CBC test", code: "CBC5" }
         ];
 
         const LAST_INDEX_KEY = 'able_cure_lab_last_offer_index';
+        let activeVoucher = null;
 
-        /**
-         * Selects a random offer index, avoiding repeating the immediately preceding offer.
-         */
+        // Picks a random offer index while avoiding back-to-back repeats
         function getNextRandomIndex() {
+            if (OFFERS.length <= 1) return 0;
             let lastIndex = -1;
             try {
                 const stored = sessionStorage.getItem(LAST_INDEX_KEY);
-                if (stored !== null) {
-                    lastIndex = parseInt(stored, 10);
-                }
+                if (stored !== null) lastIndex = parseInt(stored, 10);
             } catch (e) {
-                // Fallback if sessionStorage is restricted
+                // Ignore storage errors in restricted environments
             }
 
-            let nextIndex = Math.floor(Math.random() * OFFERS.length);
-            if (OFFERS.length > 1 && nextIndex === lastIndex) {
-                nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (OFFERS.length - 1))) % OFFERS.length;
-            }
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * OFFERS.length);
+            } while (nextIndex === lastIndex);
 
             try {
                 sessionStorage.setItem(LAST_INDEX_KEY, nextIndex.toString());
             } catch (e) {
                 // Ignore storage errors
             }
-
             return nextIndex;
         }
 
-        /**
-         * Generates a random 4-digit voucher serial ID (e.g., #ACL-4829).
-         */
+        // Generates a random 4-digit serial ID
         function generateSerialId() {
             const num = Math.floor(1000 + Math.random() * 9000);
             return `#ACL-${num}`;
         }
 
-        /**
-         * Formats an expiration date 30 days from the given Date object.
-         */
-        function getFormattedExpiryDate(baseDate) {
-            const expiry = new Date(baseDate.getTime());
-            expiry.setDate(expiry.getDate() + 30);
-            return expiry.toLocaleDateString('en-IN', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric'
-            });
-        }
-
-        /**
-         * Displays a subtle toast notification at the bottom of the screen.
-         */
-        let toastTimeout;
+        // Displays a custom non-blocking toast notification
         function showToast(message) {
             const toast = document.getElementById('toast');
             if (!toast) return;
@@ -341,107 +296,102 @@
             toast.classList.remove('opacity-0');
             toast.classList.add('opacity-100');
 
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
                 toast.classList.remove('opacity-100');
                 toast.classList.add('opacity-0');
             }, 2400);
         }
 
-        /**
-         * Populates the voucher card with a fresh random offer on load or manual refresh.
-         */
-        function generateFreshVoucher(notify = false) {
+        // Generates and renders a fresh voucher offer
+        function generateFreshVoucher(isManualRefresh = false) {
             const index = getNextRandomIndex();
-            const selected = OFFERS[index];
-            const now = new Date();
+            const chosen = OFFERS[index];
 
-            document.getElementById('offerTitle').textContent = selected.offer;
-            document.getElementById('promoCodeText').textContent = selected.code;
-            document.getElementById('voucherSerial').textContent = generateSerialId();
-            document.getElementById('expiryDateText').textContent = getFormattedExpiryDate(now);
+            activeVoucher = {
+                offer: chosen.offer,
+                code: chosen.code,
+                serial: generateSerialId()
+            };
 
-            // Re-trigger subtle pop-in animation
-            const revealedState = document.getElementById('revealedState');
-            const codeSection = document.getElementById('codeSection');
-            [revealedState, codeSection].forEach((el) => {
-                if (el) {
-                    el.classList.remove('animate-pop-in');
-                    void el.offsetWidth; // Force reflow
-                    el.classList.add('animate-pop-in');
-                }
-            });
+            const offerEl = document.getElementById('offerTitle');
+            const codeEl = document.getElementById('promoCodeText');
+            const serialEl = document.getElementById('voucherSerial');
+            const revealedContainer = document.getElementById('revealedState');
 
-            if (notify) {
-                showToast('New gift voucher unlocked!');
+            if (offerEl) offerEl.textContent = activeVoucher.offer;
+            if (codeEl) codeEl.textContent = activeVoucher.code;
+            if (serialEl) serialEl.textContent = activeVoucher.serial;
+
+            // Re-trigger subtle pop animation on refresh
+            if (revealedContainer) {
+                revealedContainer.classList.remove('animate-pop-in');
+                void revealedContainer.offsetWidth;
+                revealedContainer.classList.add('animate-pop-in');
+            }
+
+            if (isManualRefresh) {
+                showToast('New offer unlocked!');
             }
         }
 
-        /**
-         * Copies the active promo code to the clipboard using a hidden textarea fallback.
-         */
+        // Copies promo code to clipboard using textarea fallback for iframe compatibility
         function copyPromoCode() {
-            const codeText = document.getElementById('promoCodeText').textContent.trim();
-            if (!codeText || codeText === '------') return;
+            if (!activeVoucher) return;
 
             const tempInput = document.createElement('textarea');
-            tempInput.value = codeText;
-            tempInput.setAttribute('readonly', '');
-            tempInput.style.position = 'absolute';
-            tempInput.style.left = '-9999px';
+            tempInput.value = activeVoucher.code;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
             document.body.appendChild(tempInput);
             tempInput.select();
 
             try {
                 document.execCommand('copy');
+                showToast(`Promo code ${activeVoucher.code} copied!`);
 
-                // Update button UI temporarily
-                const copyBtn = document.getElementById('copyBtn');
-                const copyLabel = document.getElementById('copyBtnLabel');
-                const copyIcon = document.getElementById('copyIcon');
+                const btn = document.getElementById('copyBtn');
+                const label = document.getElementById('copyBtnLabel');
+                if (btn && label) {
+                    const originalText = label.textContent;
+                    label.textContent = 'Copied!';
+                    btn.classList.remove('bg-brand-600', 'hover:bg-brand-700');
+                    btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
 
-                copyBtn.classList.remove('bg-brand-600', 'hover:bg-brand-700');
-                copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-                copyLabel.textContent = 'Copied!';
-                copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
-
-                showToast(`Promo code "${codeText}" copied!`);
-
-                setTimeout(() => {
-                    copyBtn.classList.add('bg-brand-600', 'hover:bg-brand-700');
-                    copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-                    copyLabel.textContent = 'Copy Code';
-                    copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>';
-                }, 2200);
+                    setTimeout(() => {
+                        label.textContent = originalText;
+                        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                        btn.classList.add('bg-brand-600', 'hover:bg-brand-700');
+                    }, 1800);
+                }
             } catch (err) {
-                showToast('Unable to copy automatically. Please select and copy the code.');
+                showToast('Unable to copy code');
             } finally {
                 document.body.removeChild(tempInput);
             }
         }
 
-        /**
-         * Opens WhatsApp with a pre-formatted message containing the patient's voucher details.
-         */
+        // Formats voucher details (without validity) into a WhatsApp message
         function shareOnWhatsApp() {
-            const offer = document.getElementById('offerTitle').textContent.trim();
-            const code = document.getElementById('promoCodeText').textContent.trim();
-            const serial = document.getElementById('voucherSerial').textContent.trim();
-            const expiry = document.getElementById('expiryDateText').textContent.trim();
+            if (!activeVoucher) return;
 
-            const message = `*ABLE CURE LAB - GIFT VOUCHER*\n\n` +
-                            `🎁 *Offer:* ${offer}\n` +
-                            `🏷️ *Promo Code:* ${code}\n` +
-                            `🆔 *Voucher ID:* ${serial}\n` +
-                            `📅 *Valid Until:* ${expiry}\n\n` +
-                            `📍 Mamanippadi Junction, Alamcode, Changaramkulam\n` +
-                            `📞 +91 9633036692`;
+            const text = [
+                `🏥 *ABLE CURE LAB - GIFT VOUCHER*`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `🎁 *Offer:* ${activeVoucher.offer}`,
+                `🏷️ *Promo Code:* *${activeVoucher.code}*`,
+                `🔖 *Voucher ID:* ${activeVoucher.serial}`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `📍 Mamanippadi Junction, Alamcode, Changaramkulam`,
+                `📞 +91 9633036692`,
+                `_Show this message at the billing counter to redeem._`
+            ].join('\n');
 
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         }
 
-        // Initialize a fresh voucher automatically on page load
+        // Initialize voucher automatically when page loads
         window.addEventListener('DOMContentLoaded', () => {
             generateFreshVoucher(false);
         });
